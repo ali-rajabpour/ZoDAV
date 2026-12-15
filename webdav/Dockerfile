@@ -2,7 +2,7 @@
 # the Alpine build of apr-util can only use gdbm, which takes a non-blocking
 # exclusive flock. Concurrent PUTs then fail with 500 "Could not open the lock
 # database". Debian's apr-util defaults to Berkeley DB, which does not.
-FROM httpd:2.4.71@sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959
+FROM httpd:2.4.72@sha256:9cf7522cf82993ba13c53f0a81ff3b4fff5ae2a7e50daaa95421fbf13f8ec82f
 
 # /data/zotero is created here, owned by www-data, so a fresh named volume
 # inherits the ownership on first mount.
