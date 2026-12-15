@@ -12,20 +12,20 @@ services:
     volumes: ["zodav-data:/data"]
 
   rclone:
-    image: rclone/rclone:1.76.0@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
+    image: rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
     command: ["serve", "webdav", "/data", "--addr", ":8080", "--user", "compat", "--pass", "compat-password-0123456789abcdef"]
     ports: ["127.0.0.1:18181:8080"]
     tmpfs: ["/data"]
 
   hacdias:
-    image: ghcr.io/hacdias/webdav:v5.18.0@sha256:ca38f0b9d7c81bb362f45a2fba5cb993f75b351a2be6bd99103bda4dc60bccad
+    image: ghcr.io/hacdias/webdav:v5.18.1@sha256:ae0c99d5f0beabe9732a8df50395c3e1e100544f1686fb8471cd7465c847fa51
     command: ["-c", "/config.yml"]
     ports: ["127.0.0.1:18182:6060"]
     volumes: ["./hacdias.yml:/config.yml:ro"]
     tmpfs: ["/data"]
 
   nginx:
-    image: nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     ports: ["127.0.0.1:18183:80"]
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
@@ -33,7 +33,7 @@ services:
     tmpfs: ["/data:uid=101,gid=101"]
 
   nextcloud:
-    image: nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f
+    image: nextcloud:35.0.4-apache@sha256:f5c16074b7ddf0b82f2a66083470067198480dfdf20eb3026b832cb0b70922f0
     ports: ["127.0.0.1:18184:80"]
     environment:
       SQLITE_DATABASE: nextcloud
