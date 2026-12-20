@@ -9,11 +9,10 @@ x-hardening: &hardening
 services:
   webdav:
     <<: *hardening
-    # pull + no_cache: the panel's up --build would otherwise reuse the upgrade layer.
+    # pull: rebuild when the upstream base image changes; unrelated pushes reuse the cached image.
     build:
       context: ./webdav
       pull: true
-      no_cache: true
     mem_limit: 512m
     environment:
       ZODAV_PASSWORD: ${ZODAV_PASSWORD:?ZODAV_PASSWORD is missing. Run ./zodav setup, or fill it in .env (or in your hosting panel)}
@@ -70,11 +69,10 @@ services:
   audit:
     <<: *hardening
     init: true
-    # pull + no_cache: the panel's up --build would otherwise reuse the upgrade layer.
+    # pull: rebuild when the upstream base image changes; unrelated pushes reuse the cached image.
     build:
       context: ./audit
       pull: true
-      no_cache: true
     mem_limit: 256m
     depends_on: [webdav]
     environment:
@@ -104,11 +102,10 @@ services:
 
   backup:
     <<: *hardening
-    # pull + no_cache: the panel's up --build would otherwise reuse the upgrade layer.
+    # pull: rebuild when the upstream base image changes; unrelated pushes reuse the cached image.
     build:
       context: ./backup
       pull: true
-      no_cache: true
     init: true
     profiles: [backup]
     mem_limit: 512m
