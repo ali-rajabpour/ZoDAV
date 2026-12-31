@@ -18,7 +18,7 @@ services:
     tmpfs: ["/data"]
 
   hacdias:
-    image: ghcr.io/hacdias/webdav:v5.18.1@sha256:ae0c99d5f0beabe9732a8df50395c3e1e100544f1686fb8471cd7465c847fa51
+    image: ghcr.io/hacdias/webdav:v6.0.3@sha256:d61203ff55d5a6188bf725e6b7fa511b6b8faf0e466493d12cee80ca74db2f96
     command: ["-c", "/config.yml"]
     ports: ["127.0.0.1:18182:6060"]
     volumes: ["./hacdias.yml:/config.yml:ro"]
